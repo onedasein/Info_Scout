@@ -1,0 +1,50 @@
+name: daily-digest
+
+on:
+  schedule:
+    # UTC 22:00 = 北京 06:00。注意 GitHub 的 cron 会延迟（高峰期几分钟到几十分钟），
+    # 别把任何逻辑建立在"精确时刻"上。
+    - cron: '0 22 * * *'
+  workflow_dispatch: # 必须保留：手动补跑用
+
+concurrency:
+  group: daily-digest
+  cancel-in-progress: false
+
+permissions:
+  contents: write # 要把数据库和简报 commit 回仓库
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24' # 24+ 同样支持直接跑 .ts（本地开发用的是 26）
+          cache: npm
+
+      - run: npm ci
+
+      - name: 离线逻辑自检
+        run: npm run verify
+
+      - name: 采集 → 去重 → 排序 → 生成简报 → 推送
+        run: npm run digest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # 把 Search API 额度从 10/min 提到 30/min
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      - name: 回写数据库与简报
+        run: |
+          git config user.name  'digest-bot'
+          git config user.email 'digest-bot@users.noreply.github.com'
+          git add data docs/digest
+          if git diff --staged --quiet; then
+            echo "本次没有变化"
+          else
+            git commit -m "digest: $(date -u +%F)"
+            git push
+          fi

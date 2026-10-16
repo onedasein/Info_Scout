@@ -1,0 +1,15 @@
+{
+  "name": "kds",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "个人知识简报：跨源采集 → 去重 → 配额排序 → 每日简报推送",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "digest": "node --use-env-proxy src/collect.ts",
+    "verify": "node --use-env-proxy src/verify.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": { "rss-parser": "^3.13.0" },
+  "devDependencies": { "typescript": "^5.8.0", "@types/node": "^24.0.0" }
+}
