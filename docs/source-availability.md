@@ -155,7 +155,7 @@ CREATE TABLE metric_snapshots (       -- star 增速的前提，越早开始积�
 ## 五、目录结构与依赖
 
 ```
-kds/
+Info_Scout/
 ├── src/
 │   ├── types.ts
 │   ├── db.ts                # node:sqlite（内置，无依赖）

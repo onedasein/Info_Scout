@@ -159,10 +159,9 @@ tech 5 / science 4 / philosophy 2 / society 2  +  探索位 2
 | D1 采集 3 个源 | ✅ | 同一篇 Nature 论文在 `nature` 和 `crossref` 算出同一个 dedup_key |
 | D2 落库 + 18 源 + 快照表 | ✅ | 重跑 `新增 0` 不产生重复行；断源隔离有单元测试 |
 | D3 评分 + 配额 + Markdown | ✅ | 领域分布 5/4/2/2 + 探索位 2；每条带入选理由与原文链接 |
-| D4 Actions + 推送 | ⏳ | 代码就绪，**待你**建仓库、配 `TELEGRAM_BOT_TOKEN` 和 `TELEGRAM_CHAT_ID` 两个 secret |
+| D4 Actions + 推送 | ✅ | 仓库 `onedasein/Info_Scout`（默认分支 master）；2026-10-16 Actions 实跑通过：18/18 源成功、自动回写数据库与简报、Telegram 推送 |
 
-D4 的最后一步没法由代码完成，需要你在 GitHub 上建仓库并 push。之后手动触发一次
-`workflow_dispatch` 验证，然后看连续 7 天是否每天自动收到。
+已上线：仓库 `onedasein/Info_Scout`，`workflow_dispatch` 已手动验证通过。接下来该验证的是连续 7 天是否不靠手动触发也能收到。
 
 ## 已知缺口
 

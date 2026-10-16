@@ -9,7 +9,7 @@ export const DB_PATH = process.env.SCOUT_DB ?? join(ROOT, 'data', 'digest.db');
 export const DIGEST_DIR = join(ROOT, 'docs', 'digest');
 
 export const DRY_RUN = process.env.SCOUT_DRY_RUN === '1';
-export const CONTACT_EMAIL = process.env.SCOUT_CONTACT ?? 'kds-digest@example.com';
+export const CONTACT_EMAIL = process.env.SCOUT_CONTACT ?? 'info-scout@example.com';
 
 export const UA =
   'info-scout/0.1 (personal knowledge digest; contact: ' + CONTACT_EMAIL + ')';
