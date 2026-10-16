@@ -47,5 +47,8 @@ jobs:
             echo "本次没有变化"
           else
             git commit -m "digest: $(date -u +%F)"
+            # 本地若在运行期间手动 push，直接 push 会因 non-fast-forward 被拒 —— 整轮白跑，
+            # 且失败点在最后一步，看起来像"跑了但什么都没发生"。先 rebase 到远端最新再推。
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push
           fi
