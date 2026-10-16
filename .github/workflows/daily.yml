@@ -20,15 +20,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 逐步留痕：定时任务没人盯着日志，任何一步失败都得能从 git 里查出死在哪。
+      # 最后一步用 if: always() 提交 data/run-status.json，所以哪怕中途挂了也留得下痕迹。
+      - name: 留痕：任务已开始
+        run: |
+          mkdir -p data
+          printf '{"ok":false,"stage":"started","ranAt":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/run-status.json
+
       - uses: actions/setup-node@v4
         with:
           node-version: '24' # 24+ 同样支持直接跑 .ts（本地开发用的是 26）
           cache: npm
 
-      - run: npm ci
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 留痕：npm ci 通过
+        run: printf '{"ok":false,"stage":"npm-ci-ok","ranAt":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/run-status.json
 
       - name: 离线逻辑自检
         run: npm run verify
+
+      - name: 留痕：自检通过
+        run: printf '{"ok":false,"stage":"verify-ok","ranAt":"%s"}\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > data/run-status.json
 
       - name: 采集 → 去重 → 排序 → 生成简报 → 推送
         run: npm run digest
