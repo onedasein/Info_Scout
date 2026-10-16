@@ -167,6 +167,16 @@ tech 5 / science 4 / philosophy 2 / society 2  +  探索位 2
 
 `data/run-status.json` 记录最近一次运行的全部事实：各源成败、入库数、简报条目分布、**Telegram 是否真的推出去**、耗时。它随仓库提交（workflow 用 `if: always()`，失败时也提交），所以定时任务出问题时，从 git 历史就能查证 —— 不需要去翻 Actions 日志。
 
+## 出问题时怎么查
+
+- **手动补跑请用 Actions 页面右侧的 `Run workflow`，不要用失败运行页上的 `Re-run`。**
+  Re-run 会锁定**当时那个旧提交**，而回写步骤要把新提交推回 master —— master 早已走远，
+  non-fast-forward 必被拒，于是它会**永远失败**；更糟的是它用的是旧提交里的 workflow 文件，
+  后加的修复对它不生效，看起来就像"改了没用"。
+- 每次运行的结果都在 `data/run-status.json`：源成败、是否真的推送出去、失败时的错误原文。
+  它随仓库提交（workflow 用 `if: always()`，失败时也提交），所以出问题从 git 历史就能查证。
+- workflow 里有三个"留痕"步骤（开始 / npm ci 通过 / 自检通过），用来定位挂在哪个阶段。
+
 ## 已知缺口
 
 - **中文哲学/思想源**没找到可用的（SEP 更新极慢、PhilPapers 在本机 403、知乎无公开 API）。
