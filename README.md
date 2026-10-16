@@ -1,4 +1,4 @@
-# kds · 个人知识简报
+# Info_Scout · 个人知识简报
 
 从 18 个源采集 → 按 DOI/ID 去重 → 跨源合并 → 按领域配额排序 → 每天生成一份可读的简报并推送。
 
@@ -23,11 +23,11 @@ npm run digest     # 采集 → 生成 docs/digest/YYYY-MM-DD.md → 推送
 | `GITHUB_TOKEN` | GitHub Search API 额度从 10/min 提到 30/min | 建议 |
 | `TELEGRAM_BOT_TOKEN` | Telegram 推送 | 推送时必需 |
 | `TELEGRAM_CHAT_ID` | 推送目标 | 推送时必需 |
-| `KDS_DB` | 覆盖数据库路径 | 否 |
-| `KDS_CONTACT` | 学术 API 的 mailto（Crossref polite pool） | 否 |
-| `KDS_DRY_RUN=1` | 只写文件、不推送 | 否 |
+| `SCOUT_DB` | 覆盖数据库路径 | 否 |
+| `SCOUT_CONTACT` | 学术 API 的 mailto（Crossref polite pool） | 否 |
+| `SCOUT_DRY_RUN=1` | 只写文件、不推送 | 否 |
 
-没配 Telegram 也不会报错——简报照常写进 `docs/digest/`。
+本地没配 Telegram 也不会报错——简报照常写进 `docs/digest/`；但在 CI 里缺凭据会**直接让任务失败**，避免「任务绿了其实没推」的假成功。
 
 本地开发把凭据放进 `.env`（已被 gitignore），脚本用 Node 内置的 `--env-file-if-exists` 自动加载：
 

@@ -108,7 +108,7 @@ async function main(): Promise<void> {
   console.log(`  探索位：${picks.filter((p) => p.explore).length} 条`);
 
   if (DRY_RUN) {
-    console.log('  · KDS_DRY_RUN=1，跳过推送');
+    console.log('  · SCOUT_DRY_RUN=1，跳过推送');
   } else {
     try {
       await pushTelegram(markdown);

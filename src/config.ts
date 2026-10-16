@@ -5,14 +5,14 @@ import type { Domain, SourceKind } from './types.ts';
 const here = dirname(fileURLToPath(import.meta.url));
 export const ROOT = dirname(here);
 
-export const DB_PATH = process.env.KDS_DB ?? join(ROOT, 'data', 'digest.db');
+export const DB_PATH = process.env.SCOUT_DB ?? join(ROOT, 'data', 'digest.db');
 export const DIGEST_DIR = join(ROOT, 'docs', 'digest');
 
-export const DRY_RUN = process.env.KDS_DRY_RUN === '1';
-export const CONTACT_EMAIL = process.env.KDS_CONTACT ?? 'kds-digest@example.com';
+export const DRY_RUN = process.env.SCOUT_DRY_RUN === '1';
+export const CONTACT_EMAIL = process.env.SCOUT_CONTACT ?? 'kds-digest@example.com';
 
 export const UA =
-  'kds-digest/0.1 (personal knowledge digest; contact: ' + CONTACT_EMAIL + ')';
+  'info-scout/0.1 (personal knowledge digest; contact: ' + CONTACT_EMAIL + ')';
 export const REQUEST_TIMEOUT_MS = 20_000;
 /** 每次请求之间至少间隔这么久，做个体面的客户端。 */
 export const SOURCE_GAP_MS = 1_000;

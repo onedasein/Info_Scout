@@ -29,6 +29,10 @@ export async function pushTelegram(markdown: string): Promise<boolean> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
+    // CI 里静默跳过会造成「任务绿了但其实没推」的假成功 —— 直接失败，别骗自己。
+    if (process.env.CI === 'true') {
+      throw new Error('未配置 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID：Actions 上应配置为仓库 secret');
+    }
     console.log('  · 未配置 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID，跳过推送（简报已写入文件）');
     return false;
   }
