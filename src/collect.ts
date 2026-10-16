@@ -8,6 +8,7 @@ import {
   DRY_RUN,
   EXPLORE_WINDOW_DAYS,
   REPEAT_WINDOW_DAYS,
+  ROOT,
 } from './config.ts';
 import { SOURCES } from './sources/index.ts';
 import {
@@ -107,17 +108,63 @@ async function main(): Promise<void> {
   );
   console.log(`  探索位：${picks.filter((p) => p.explore).length} 条`);
 
+  let pushed = false;
+  const pushErrors: string[] = [];
   if (DRY_RUN) {
     console.log('  · SCOUT_DRY_RUN=1，跳过推送');
   } else {
     try {
-      await pushTelegram(markdown);
+      pushed = await pushTelegram(markdown);
     } catch (err) {
-      console.error(`  推送失败：${err instanceof Error ? err.message : String(err)}`);
+      const message = err instanceof Error ? err.message : String(err);
+      pushErrors.push(message);
+      // 本地推送失败不该影响采集结果；CI 上推送是产品的一部分，失败必须让任务变红。
+      // 这里必须 rethrow —— 外面若有 catch 会把它吞掉，硬失败就白加了。
+      if (process.env.CI === 'true') throw err;
+      console.error(`  推送失败：${message}`);
     }
   }
+
+  // 运行状态落盘并随仓库提交：定时任务没人在旁边看日志，
+  // 这样每次运行是否成功、是否真的推送出去，都能从 git 历史里查证。
+  const status = {
+    ok: true,
+    ranAt: now.toISOString(),
+    today,
+    sources: {
+      total: results.length,
+      ok: results.filter((r) => r.ok).length,
+      failed: results.filter((r) => !r.ok).map((r) => r.source + ": " + (r.error ?? "")),
+    },
+    articles: { fetched: articles.length, added, merged, crossSource, snapshots },
+    digest: {
+      items: picks.length,
+      path: "docs/digest/" + today + ".md",
+      byDomain: Object.fromEntries(
+        DOMAIN_ORDER.map((d) => [d, picks.filter((p) => p.article.domain === d).length]),
+      ),
+    },
+    telegram: { pushed, errors: pushErrors },
+    durationSeconds: Number(((Date.now() - startedAt) / 1000).toFixed(1)),
+  };
+  writeFileSync(join(ROOT, "data", "run-status.json"), JSON.stringify(status, null, 2) + "\n", "utf8");
 
   console.log(`\n完成，用时 ${((Date.now() - startedAt) / 1000).toFixed(1)}s\n`);
 }
 
-await main();
+try {
+  await main();
+} catch (err) {
+  // 定时任务没人在旁边看日志：失败也必须留下可事后查证的记录。
+  const message = err instanceof Error ? err.message : String(err);
+  writeFileSync(
+    join(ROOT, "data", "run-status.json"),
+    JSON.stringify(
+      { ok: false, ranAt: new Date().toISOString(), error: message, stack: err instanceof Error ? err.stack : undefined },
+      null,
+      2,
+    ) + "\n",
+    "utf8",
+  );
+  throw err;
+}

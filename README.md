@@ -163,6 +163,10 @@ tech 5 / science 4 / philosophy 2 / society 2  +  探索位 2
 
 已上线：仓库 `onedasein/Info_Scout`，`workflow_dispatch` 已手动验证通过。接下来该验证的是连续 7 天是否不靠手动触发也能收到。
 
+## 每次运行的状态
+
+`data/run-status.json` 记录最近一次运行的全部事实：各源成败、入库数、简报条目分布、**Telegram 是否真的推出去**、耗时。它随仓库提交（workflow 用 `if: always()`，失败时也提交），所以定时任务出问题时，从 git 历史就能查证 —— 不需要去翻 Actions 日志。
+
 ## 已知缺口
 
 - **中文哲学/思想源**没找到可用的（SEP 更新极慢、PhilPapers 在本机 403、知乎无公开 API）。

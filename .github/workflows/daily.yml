@@ -37,7 +37,8 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
-      - name: 回写数据库与简报
+      - name: 回写数据库、简报与运行状态（失败时也执行，便于事后查证）
+        if: always()
         run: |
           git config user.name  'digest-bot'
           git config user.email 'digest-bot@users.noreply.github.com'

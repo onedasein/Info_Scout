@@ -1,0 +1,32 @@
+{
+  "ok": true,
+  "ranAt": "2026-10-16T15:36:21.335Z",
+  "today": "2026-10-16",
+  "sources": {
+    "total": 18,
+    "ok": 18,
+    "failed": []
+  },
+  "articles": {
+    "fetched": 434,
+    "added": 1,
+    "merged": 433,
+    "crossSource": 29,
+    "snapshots": 678
+  },
+  "digest": {
+    "items": 15,
+    "path": "docs/digest/2026-10-16.md",
+    "byDomain": {
+      "tech": 5,
+      "science": 6,
+      "philosophy": 2,
+      "society": 2
+    }
+  },
+  "telegram": {
+    "pushed": true,
+    "errors": []
+  },
+  "durationSeconds": 90.2
+}
