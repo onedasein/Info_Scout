@@ -132,7 +132,8 @@ export function upsertArticles(
     ];
     update.run(
       (existing.title as string) || a.title,
-      nextSummary.length > prevSummary.length ? nextSummary : prevSummary,
+      // 新的非空摘要优先：适配器会被改进，一次抓坏的内容不该永远粘着。
+      nextSummary || prevSummary,
       (existing.published_at as string | null) ?? (a.publishedAt ? a.publishedAt.toISOString() : null),
       nowIso,
       JSON.stringify(metrics),

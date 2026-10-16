@@ -103,7 +103,9 @@ export function stripHtml(input: string | null | undefined): string {
 /** RSS 源常见的套话，留着只会挤占摘要。 */
 const BOILERPLATE: RegExp[] = [
   /^(?:Nature|Science),?\s*Published online:[^;]*;\s*(?:doi:\S+\s*)?/i,
-  /\s*The post .*? appeared first on .*?\.?\s*$/i,
+  /\s*The post .*$/i,
+  /\s*first appeared on .*$/i,
+  /\s*appeared first on .*$/i,
   /\s*Read on Aeon\s*$/i,
   /\s*Watch on Aeon\s*$/i,
   /\s*Continue reading[^.]*\.?\s*$/i,
@@ -112,6 +114,9 @@ const BOILERPLATE: RegExp[] = [
 ];
 
 export function cleanSummary(text: string): string {
+  // Science 对部分栏目给出的 description 是页面导航文本 + 引文块（实测 "HomeScienceVol. 394…"），
+  // 里面没有任何可用摘要 —— 宁可为空，不要往简报里塞垃圾。
+  if (/Authors Info & Affiliations|PREVIOUS ARTICLE/i.test(text)) return '';
   let out = text;
   for (const re of BOILERPLATE) out = out.replace(re, '');
   return out.replace(/\s+/g, ' ').trim();
