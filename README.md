@@ -29,6 +29,15 @@ npm run digest     # 采集 → 生成 docs/digest/YYYY-MM-DD.md → 推送
 
 没配 Telegram 也不会报错——简报照常写进 `docs/digest/`。
 
+本地开发把凭据放进 `.env`（已被 gitignore），脚本用 Node 内置的 `--env-file-if-exists` 自动加载：
+
+```bash
+cp .env.example .env    # 填 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID
+npm run digest
+```
+
+GitHub Actions 上不需要 `.env` —— 仓库 secret 会注入同名环境变量。
+
 ---
 
 ## ⚠️ 本机特有的坑（都实测过）
