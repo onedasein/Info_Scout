@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "ranAt": "2026-10-17T00:10:26.829Z",
+  "ranAt": "2026-10-17T23:46:48.659Z",
   "today": "2026-10-17",
   "sources": {
     "total": 18,
@@ -9,8 +9,8 @@
   },
   "articles": {
     "fetched": 434,
-    "added": 48,
-    "merged": 386,
+    "added": 43,
+    "merged": 391,
     "crossSource": 29,
     "snapshots": 678
   },
@@ -28,5 +28,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 28.6
+  "durationSeconds": 29.1
 }
