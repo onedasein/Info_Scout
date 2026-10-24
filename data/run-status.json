@@ -1,24 +1,22 @@
 {
   "ok": true,
-  "ranAt": "2026-10-23T00:25:14.003Z",
-  "today": "2026-10-23",
+  "ranAt": "2026-10-24T00:17:53.517Z",
+  "today": "2026-10-24",
   "sources": {
     "total": 18,
-    "ok": 17,
-    "failed": [
-      "solidot: fetch failed: connect ECONNREFUSED 106.75.15.71:443"
-    ]
+    "ok": 18,
+    "failed": []
   },
   "articles": {
-    "fetched": 415,
-    "added": 176,
-    "merged": 239,
-    "crossSource": 29,
-    "snapshots": 662
+    "fetched": 435,
+    "added": 158,
+    "merged": 277,
+    "crossSource": 26,
+    "snapshots": 684
   },
   "digest": {
     "items": 13,
-    "path": "docs/digest/2026-10-23.md",
+    "path": "docs/digest/2026-10-24.md",
     "byDomain": {
       "tech": 5,
       "science": 4,
@@ -30,5 +28,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 27.1
+  "durationSeconds": 30.2
 }
