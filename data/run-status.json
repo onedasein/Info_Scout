@@ -1,20 +1,18 @@
 {
   "ok": true,
-  "ranAt": "2026-10-25T00:01:35.218Z",
+  "ranAt": "2026-10-25T23:51:16.880Z",
   "today": "2026-10-25",
   "sources": {
     "total": 18,
-    "ok": 17,
-    "failed": [
-      "arxiv: The operation was aborted due to timeout"
-    ]
+    "ok": 18,
+    "failed": []
   },
   "articles": {
-    "fetched": 411,
-    "added": 51,
-    "merged": 360,
+    "fetched": 436,
+    "added": 46,
+    "merged": 390,
     "crossSource": 30,
-    "snapshots": 661
+    "snapshots": 686
   },
   "digest": {
     "items": 15,
@@ -30,5 +28,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 47.8
+  "durationSeconds": 28.4
 }
