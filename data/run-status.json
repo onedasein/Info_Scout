@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "ranAt": "2026-11-28T03:43:31.066Z",
-  "today": "2026-11-28",
+  "ranAt": "2026-11-29T02:51:27.205Z",
+  "today": "2026-11-29",
   "sources": {
     "total": 18,
     "ok": 18,
@@ -9,14 +9,14 @@
   },
   "articles": {
     "fetched": 436,
-    "added": 91,
-    "merged": 345,
-    "crossSource": 27,
+    "added": 45,
+    "merged": 391,
+    "crossSource": 29,
     "snapshots": 686
   },
   "digest": {
     "items": 15,
-    "path": "docs/digest/2026-11-28.md",
+    "path": "docs/digest/2026-11-29.md",
     "byDomain": {
       "tech": 7,
       "science": 4,
@@ -28,5 +28,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 42.3
+  "durationSeconds": 28.3
 }
