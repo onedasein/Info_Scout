@@ -1,34 +1,6 @@
 {
-  "ok": true,
-  "ranAt": "2026-12-17T02:03:46.332Z",
-  "today": "2026-12-17",
-  "sources": {
-    "total": 18,
-    "ok": 17,
-    "failed": [
-      "arxiv: The operation was aborted due to timeout"
-    ]
-  },
-  "articles": {
-    "fetched": 388,
-    "added": 135,
-    "merged": 253,
-    "crossSource": 18,
-    "snapshots": 629
-  },
-  "digest": {
-    "items": 13,
-    "path": "docs/digest/2026-12-17.md",
-    "byDomain": {
-      "tech": 5,
-      "science": 4,
-      "philosophy": 2,
-      "society": 2
-    }
-  },
-  "telegram": {
-    "pushed": true,
-    "errors": []
-  },
-  "durationSeconds": 56.8
+  "ok": false,
+  "ranAt": "2026-12-18T01:15:08.616Z",
+  "error": "Telegram 返回 429: {\"ok\":false,\"error_code\":429,\"description\":\"Too Many Requests: retry after 5\",\"parameters\":{\"retry_after\":5}}",
+  "stack": "Error: Telegram 返回 429: {\"ok\":false,\"error_code\":429,\"description\":\"Too Many Requests: retry after 5\",\"parameters\":{\"retry_after\":5}}\n    at pushTelegram (file:///home/runner/work/Info_Scout/Info_Scout/src/notify.ts:49:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///home/runner/work/Info_Scout/Info_Scout/src/collect.ts:117:16)\n    at async file:///home/runner/work/Info_Scout/Info_Scout/src/collect.ts:156:3"
 }
