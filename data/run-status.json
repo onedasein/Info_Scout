@@ -1,6 +1,32 @@
 {
-  "ok": false,
-  "ranAt": "2026-12-18T01:15:08.616Z",
-  "error": "Telegram 返回 429: {\"ok\":false,\"error_code\":429,\"description\":\"Too Many Requests: retry after 5\",\"parameters\":{\"retry_after\":5}}",
-  "stack": "Error: Telegram 返回 429: {\"ok\":false,\"error_code\":429,\"description\":\"Too Many Requests: retry after 5\",\"parameters\":{\"retry_after\":5}}\n    at pushTelegram (file:///home/runner/work/Info_Scout/Info_Scout/src/notify.ts:49:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async main (file:///home/runner/work/Info_Scout/Info_Scout/src/collect.ts:117:16)\n    at async file:///home/runner/work/Info_Scout/Info_Scout/src/collect.ts:156:3"
+  "ok": true,
+  "ranAt": "2026-12-19T01:01:40.102Z",
+  "today": "2026-12-19",
+  "sources": {
+    "total": 18,
+    "ok": 18,
+    "failed": []
+  },
+  "articles": {
+    "fetched": 435,
+    "added": 163,
+    "merged": 272,
+    "crossSource": 23,
+    "snapshots": 682
+  },
+  "digest": {
+    "items": 13,
+    "path": "docs/digest/2026-12-19.md",
+    "byDomain": {
+      "tech": 5,
+      "science": 4,
+      "philosophy": 2,
+      "society": 2
+    }
+  },
+  "telegram": {
+    "pushed": true,
+    "errors": []
+  },
+  "durationSeconds": 60.8
 }
