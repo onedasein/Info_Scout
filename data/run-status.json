@@ -1,22 +1,24 @@
 {
   "ok": true,
-  "ranAt": "2026-12-19T01:01:40.102Z",
-  "today": "2026-12-19",
+  "ranAt": "2026-12-20T00:30:02.204Z",
+  "today": "2026-12-20",
   "sources": {
     "total": 18,
-    "ok": 18,
-    "failed": []
+    "ok": 17,
+    "failed": [
+      "apa-blog: HTTP 429 Too Many Requests"
+    ]
   },
   "articles": {
-    "fetched": 435,
-    "added": 163,
-    "merged": 272,
-    "crossSource": 23,
-    "snapshots": 682
+    "fetched": 430,
+    "added": 49,
+    "merged": 381,
+    "crossSource": 25,
+    "snapshots": 677
   },
   "digest": {
     "items": 13,
-    "path": "docs/digest/2026-12-19.md",
+    "path": "docs/digest/2026-12-20.md",
     "byDomain": {
       "tech": 5,
       "science": 4,
@@ -28,5 +30,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 60.8
+  "durationSeconds": 42.2
 }
