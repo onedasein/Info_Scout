@@ -1,9 +1,6 @@
 # Info_Scout · 个人知识简报
 
 从 18 个源采集 → 按 DOI/ID 去重 → 跨源合并 → 按领域配额排序 → 每天生成一份可读的简报并推送。
-
-不是一个 RSS 阅读器，是一个**筛选器**：每天只给你 15 条，并解释每一条为什么入选。
-
 ---
 
 ## 快速开始
@@ -27,8 +24,6 @@ npm run digest     # 采集 → 生成 docs/digest/YYYY-MM-DD.md → 推送
 | `SCOUT_CONTACT` | 学术 API 的 mailto（Crossref polite pool） | 否 |
 | `SCOUT_DRY_RUN=1` | 只写文件、不推送 | 否 |
 
-本地没配 Telegram 也不会报错——简报照常写进 `docs/digest/`；但在 CI 里缺凭据会**直接让任务失败**，避免「任务绿了其实没推」的假成功。
-
 本地开发把凭据放进 `.env`（已被 gitignore），脚本用 Node 内置的 `--env-file-if-exists` 自动加载：
 
 ```bash
@@ -40,7 +35,7 @@ GitHub Actions 上不需要 `.env` —— 仓库 secret 会注入同名环境变
 
 ---
 
-## ⚠️ 本机特有的坑（都实测过）
+## 注意事项
 
 **1. 必须走 `npm run digest`，别裸跑 `node src/collect.ts`。**
 本机配了 `https_proxy=http://127.0.0.1:7890`，curl 会自动使用，但 **Node 的 fetch 默认忽略它** ——
@@ -104,7 +99,7 @@ src/
 
 ---
 
-## 加一个源
+## 加新源
 
 **普通 RSS/Atom** —— 在 `src/config.ts` 的 `FEEDS` 里加一行：
 
@@ -120,54 +115,11 @@ src/
 
 ---
 
-## 四个核心设计决策
-
-**1. 去重靠 DOI，不靠字符串相似度**
-
-```ts
-const key = doi ?? `${source}:${externalId}`;
-```
-
-Nature RSS 带 `prism:doi`、Crossref 也带 DOI，所以同一篇论文跨源自动合并。
-实测一次运行合并 29 篇（`nature + crossref`），不需要标题相似度或模糊匹配。
-
-**2. 不合成单一总分**
-
-star 数、HN points、引用数、"根本没有热度指标的长文"不是同一种量纲。
-按 `sourceKind` 分别归一化（repo 用增速、论文用期刊权重、讨论用 points/comments、长文用源白名单权重），
-每条在简报里都说明自己的入选理由。
-
-**3. 按领域配额抽样，而不是全量按分数排**
-
-```
-tech 5 / science 4 / philosophy 2 / society 2  +  探索位 2
-```
-
-配额就是「跨领域」这个需求的实现手段。另外有 `MAX_PER_SOURCE=3`，防止单个源霸榜
-（实测：不加上限时 HN 会占掉 tech 的 5/7 条，连探索位也一起占）。
-
-**4. 同一天重跑是幂等的**
-
-重复窗口刻意排除「今天」：补跑会重新生成同一份简报，而不是因为第一次已经写过 `digest_items` 就变成空的。
-
----
-
-## 里程碑状态
-
-| 阶段 | 状态 | 验收证据 |
-|------|------|----------|
-| D1 采集 3 个源 | ✅ | 同一篇 Nature 论文在 `nature` 和 `crossref` 算出同一个 dedup_key |
-| D2 落库 + 18 源 + 快照表 | ✅ | 重跑 `新增 0` 不产生重复行；断源隔离有单元测试 |
-| D3 评分 + 配额 + Markdown | ✅ | 领域分布 5/4/2/2 + 探索位 2；每条带入选理由与原文链接 |
-| D4 Actions + 推送 | ✅ | 仓库 `onedasein/Info_Scout`（默认分支 master）。Actions 于 2026-10-16 实跑通过：18/18 源成功、自动回写数据库与简报。Telegram 推送在**本机已实测收到**；Actions 上那次是否送达需你确认（缺凭据现在会硬失败，重跑一次即可判定） |
-
-已上线：仓库 `onedasein/Info_Scout`，`workflow_dispatch` 已手动验证通过。接下来该验证的是连续 7 天是否不靠手动触发也能收到。
-
-## 每次运行的状态
+## 运行日志
 
 `data/run-status.json` 记录最近一次运行的全部事实：各源成败、入库数、简报条目分布、**Telegram 是否真的推出去**、耗时。它随仓库提交（workflow 用 `if: always()`，失败时也提交），所以定时任务出问题时，从 git 历史就能查证 —— 不需要去翻 Actions 日志。
 
-## 出问题时怎么查
+## 排查
 
 - **手动补跑请用 Actions 页面右侧的 `Run workflow`，不要用失败运行页上的 `Re-run`。**
   Re-run 会锁定**当时那个旧提交**，而回写步骤要把新提交推回 master —— master 早已走远，
