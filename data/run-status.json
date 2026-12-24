@@ -1,24 +1,27 @@
 {
   "ok": true,
-  "ranAt": "2026-12-23T01:57:50.565Z",
-  "today": "2026-12-23",
+  "ranAt": "2026-12-24T02:16:20.481Z",
+  "today": "2026-12-24",
   "sources": {
     "total": 18,
-    "ok": 18,
-    "failed": []
+    "ok": 16,
+    "failed": [
+      "crossref: The operation was aborted due to timeout",
+      "arxiv: The operation was aborted due to timeout"
+    ]
   },
   "articles": {
-    "fetched": 413,
-    "added": 148,
-    "merged": 265,
-    "crossSource": 18,
-    "snapshots": 660
+    "fetched": 368,
+    "added": 154,
+    "merged": 214,
+    "crossSource": 0,
+    "snapshots": 609
   },
   "digest": {
-    "items": 15,
-    "path": "docs/digest/2026-12-23.md",
+    "items": 13,
+    "path": "docs/digest/2026-12-24.md",
     "byDomain": {
-      "tech": 7,
+      "tech": 5,
       "science": 4,
       "philosophy": 2,
       "society": 2
@@ -28,5 +31,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 38.3
+  "durationSeconds": 71
 }
