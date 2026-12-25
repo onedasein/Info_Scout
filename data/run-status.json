@@ -1,25 +1,24 @@
 {
   "ok": true,
-  "ranAt": "2026-12-24T02:16:20.481Z",
-  "today": "2026-12-24",
+  "ranAt": "2026-12-25T02:11:42.911Z",
+  "today": "2026-12-25",
   "sources": {
     "total": 18,
-    "ok": 16,
+    "ok": 17,
     "failed": [
-      "crossref: The operation was aborted due to timeout",
-      "arxiv: The operation was aborted due to timeout"
+      "apa-blog: HTTP 429 Too Many Requests"
     ]
   },
   "articles": {
-    "fetched": 368,
-    "added": 154,
-    "merged": 214,
-    "crossSource": 0,
-    "snapshots": 609
+    "fetched": 422,
+    "added": 171,
+    "merged": 251,
+    "crossSource": 24,
+    "snapshots": 660
   },
   "digest": {
     "items": 13,
-    "path": "docs/digest/2026-12-24.md",
+    "path": "docs/digest/2026-12-25.md",
     "byDomain": {
       "tech": 5,
       "science": 4,
@@ -31,5 +30,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 71
+  "durationSeconds": 40.8
 }
