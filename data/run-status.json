@@ -1,24 +1,26 @@
 {
   "ok": true,
-  "ranAt": "2026-12-25T02:11:42.911Z",
-  "today": "2026-12-25",
+  "ranAt": "2026-12-26T02:03:06.427Z",
+  "today": "2026-12-26",
   "sources": {
     "total": 18,
-    "ok": 17,
+    "ok": 15,
     "failed": [
+      "nature: HTTP 503 Backend is unhealthy",
+      "arxiv: HTTP 429 Unknown Error",
       "apa-blog: HTTP 429 Too Many Requests"
     ]
   },
   "articles": {
-    "fetched": 422,
-    "added": 171,
-    "merged": 251,
-    "crossSource": 24,
-    "snapshots": 660
+    "fetched": 322,
+    "added": 99,
+    "merged": 223,
+    "crossSource": 9,
+    "snapshots": 560
   },
   "digest": {
     "items": 13,
-    "path": "docs/digest/2026-12-25.md",
+    "path": "docs/digest/2026-12-26.md",
     "byDomain": {
       "tech": 5,
       "science": 4,
@@ -30,5 +32,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 40.8
+  "durationSeconds": 42.3
 }
