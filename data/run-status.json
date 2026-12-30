@@ -1,28 +1,28 @@
 {
   "ok": true,
-  "ranAt": "2026-12-29T04:07:50.980Z",
-  "today": "2026-12-29",
+  "ranAt": "2026-12-30T02:27:32.332Z",
+  "today": "2026-12-30",
   "sources": {
     "total": 18,
     "ok": 17,
     "failed": [
-      "nature: HTTP 503 Backend is unhealthy"
+      "nature: Attribute without value\nLine: 13\nColumn: 5\nChar: /"
     ]
   },
   "articles": {
-    "fetched": 336,
-    "added": 114,
-    "merged": 222,
-    "crossSource": 9,
-    "snapshots": 577
+    "fetched": 319,
+    "added": 123,
+    "merged": 196,
+    "crossSource": 0,
+    "snapshots": 563
   },
   "digest": {
     "items": 15,
-    "path": "docs/digest/2026-12-29.md",
+    "path": "docs/digest/2026-12-30.md",
     "byDomain": {
-      "tech": 5,
+      "tech": 7,
       "science": 4,
-      "philosophy": 4,
+      "philosophy": 2,
       "society": 2
     }
   },
@@ -30,5 +30,5 @@
     "pushed": true,
     "errors": []
   },
-  "durationSeconds": 53.2
+  "durationSeconds": 42.9
 }
